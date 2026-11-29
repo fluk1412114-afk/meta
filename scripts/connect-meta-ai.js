@@ -46,4 +46,7 @@ const { findCdpEndpoint } = require('./find-cdp-endpoint');
     // Disconnect the Playwright client; do not close the user's Chrome.
     if (browser) await browser.close().catch(() => {});
   }
-})();
+})().catch((error) => {
+  console.error('META_AI_CONNECT_FAILED:', error.message);
+  process.exitCode = 1;
+});

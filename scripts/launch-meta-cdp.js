@@ -2,6 +2,7 @@
 // First run opens Chrome for the user to sign in manually; later runs reuse that profile.
 const { spawn, execFileSync } = require('child_process');
 const path = require('path');
+const POWERSHELL = 'C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe';
 const os = require('os');
 const fs = require('fs');
 const PROFILE = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'MetaAI-CDP-Profile');
@@ -14,7 +15,7 @@ function chromePath() {
 }
 function matchingProcesses() {
   const ps = "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | Select-Object -ExpandProperty CommandLine";
-  try { return execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true }).split(/\r?\n/).filter(Boolean); }
+  try { return execFileSync(POWERSHELL, ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true }).split(/\r?\n/).filter(Boolean); }
   catch { throw new Error('Cannot inspect Chrome processes safely; refusing to launch another instance.'); }
 }
 async function ready() {
