@@ -6,7 +6,7 @@ const PROFILE = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'A
 async function findCdpEndpoint() {
   const port = process.env.META_AI_CDP_PORT || '9222';
   if (process.platform !== 'win32') throw new Error('This helper currently verifies the dedicated Windows Chrome profile only.');
-  const ps = "$ErrorActionPreference='Stop'; Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | Where-Object { $_.CommandLine -match '--remote-debugging-port=(\\d+)' -and $_.CommandLine -like '*MetaAI-CDP-Profile*' -and $_.CommandLine -notmatch '--type=' } | ForEach-Object { [regex]::Match($_.CommandLine, '--remote-debugging-port=(\\d+)').Groups[1].Value } | Sort-Object -Unique";
+  const ps = "$ErrorActionPreference='Stop'; Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | Where-Object { $_.CommandLine -match '--remote-debugging-port=(\d+)' -and $_.CommandLine -like '*MetaAI-CDP-Profile*' -and $_.CommandLine -notmatch '--type=' } | ForEach-Object { [regex]::Match($_.CommandLine, '--remote-debugging-port=(\d+)').Groups[1].Value } | Sort-Object -Unique";
   let output;
   try { output = execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true }); }
   catch { throw new Error('Could not inspect Chrome processes safely.'); }
