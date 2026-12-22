@@ -8,7 +8,8 @@
     "ghost": "node scripts/ghost-launcher.js",
     "ghost:watch": "node scripts/viewer-server.js",
     "ghost:list": "node scripts/ghost-launcher.js list-browsers",
-    "create-image": "node scripts/create-image.js"
+    "create-image": "node scripts/create-image.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"

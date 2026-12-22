@@ -75,11 +75,11 @@ function playwrightExecutable(engine) {
 }
 
 export function getBrowserProfile(name) {
-  const key = String(name || 'chrome').toLowerCase();
+  const key = String(name || 'edge').toLowerCase();
   const definition = definitions[key];
   if (!definition) throw new Error(`Unsupported browser "${key}". Choose: ${Object.keys(definitions).join(', ')}.`);
   if (definition.macOSOnly && platform !== 'darwin') {
-    return { ...definition, id: key, installed: false, reason: 'WebKit is experimental and macOS-only.' };
+    return { ...definition, id: key, installed: false, profilePath: path.join(PROFILE_ROOT, key), reason: 'WebKit is experimental and macOS-only.' };
   }
   let executablePath = null;
   if (definition.executable) {
@@ -115,8 +115,8 @@ export function listBrowsers() {
   });
 }
 
-export function resolveBrowser(requested = 'chrome') {
-  const requestedKey = String(requested || 'chrome').toLowerCase();
+export function resolveBrowser(requested = 'edge') {
+  const requestedKey = String(requested || 'edge').toLowerCase();
   const selected = getBrowserProfile(requestedKey);
   if (selected.installed) return { ...selected, requested: requestedKey, fallback: false };
   const order = ['chrome', 'edge', 'brave', 'firefox'];
